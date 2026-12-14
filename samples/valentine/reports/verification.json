@@ -1,0 +1,66 @@
+{
+  "master": {
+    "codec_name": "prores",
+    "codec_type": "video",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuva444p12le",
+    "avg_frame_rate": "30/1",
+    "duration": "12.000000",
+    "nb_frames": "360"
+  },
+  "preview": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "30/1",
+    "duration": "12.000000",
+    "nb_frames": "360"
+  },
+  "audio_streams": 0,
+  "min_margins_LTRB": [
+    67,
+    123,
+    67,
+    123
+  ],
+  "transparent_frames": [
+    0,
+    359
+  ],
+  "alpha_ends": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      54
+    ],
+    [
+      2,
+      165
+    ],
+    [
+      357,
+      165
+    ],
+    [
+      358,
+      55
+    ],
+    [
+      359,
+      0
+    ]
+  ],
+  "clear_rect": [
+    190,
+    345,
+    890,
+    1575
+  ],
+  "webp_duration_ms": 12000
+}

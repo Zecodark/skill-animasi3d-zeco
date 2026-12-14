@@ -1,0 +1,17 @@
+{
+  "codec_name": "prores",
+  "codec_tag_string": "ap4h",
+  "pix_fmt": "yuva444p12le",
+  "width": 1920,
+  "height": 1080,
+  "avg_frame_rate": "30/1",
+  "duration": "10.000000",
+  "nb_frames": "300",
+  "audio_streams": 0,
+  "mixed_frames": 296,
+  "empty_frames": 4,
+  "soft_alpha_frames": 296,
+  "max_alpha_error_8bit": 1,
+  "clear_ends_checked": true,
+  "edge_check": "pass"
+}

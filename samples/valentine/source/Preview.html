@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Valentine Frame · Entrance and exit</title>
+<style>body{color:#f6e5bd;background:#0e1221;font:14px system-ui;margin:2vh auto;width:min(48vh,94vw)}section{background:#24192e;border-radius:18px}canvas{width:100%;display:block}header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0}span{flex:1}input[type=range]{flex:1;accent-color:gold}button,select{background:#ffb4ce;border:0;border-radius:16px;padding:8px 18px;color:#48210f;font-weight:bold}output{font-variant-numeric:tabular-nums}</style>
+<header><b>Valentine Frame</b><span>1s in / 10s idle / 1s out</span>Background <input type=color id=bg value="#24192e"></header>
+<section id=stage></section><footer><button id=go>Pause</button><input type=range min=0 max=359 value=0 id=scrub><output id=count></output><select id=speed><option value="1">1×</option><option value=".25">¼×</option></select></footer>
+<script src="valentine.js"></script><script>
+const el=id=>document.getElementById(id),timeline=el('scrub')
+let last=-1,at=0,prev=performance.now(),running=true
+function show(i){
+ if(i===last)return
+ last=i
+ const c=draw(i,1)
+ if(!c.parentNode)el('stage').append(c)
+ el('count').textContent=String(i+1).padStart(3,'0')+' / 360'
+ timeline.value=i
+}
+function playState(flag){running=flag;el('go').textContent=flag?'Pause':'Play'}
+el('bg').oninput=e=>el('stage').style.background=e.target.value
+timeline.oninput=()=>{playState(false);at=Number(timeline.value);show(at)}
+el('go').onclick=()=>playState(!running)
+function tick(now){
+ if(running){at=(360+at+(now-prev)*.03*Number(el('speed').value))%360;show(Math.floor(at))}
+ prev=now;requestAnimationFrame(tick)
+}
+show(0);requestAnimationFrame(tick)
+</script></html>
+
+
